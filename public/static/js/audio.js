@@ -175,6 +175,19 @@ class SoftBotanicalAudio {
 
     return this.isMuted;
   }
+
+  playChime() {
+    if (this.isMuted) return;
+    this._initContext();
+    if (!this.ctx) return;
+    if (this.ctx.state === "suspended") {
+      this.ctx.resume().catch(() => {});
+    }
+    const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+    const freq = notes[Math.floor(Math.random() * notes.length)];
+    const now = this.ctx.currentTime + 0.01;
+    this._playTone(freq, now, 1.1, 0.07, "sine");
+  }
 }
 
 window.SoftBotanicalAudio = SoftBotanicalAudio;

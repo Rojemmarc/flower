@@ -1380,30 +1380,30 @@ class Bouquet3DScene {
     // 2. All 10 Iconic Flower Species arranged in a lush, big 360° dome (20 blooms total!)
     const arrangement = [
       // --- Crown Center & Top Tier ---
-      { build: () => createPeony3D(m.peonyBlush, m.calyx, m.goldCenter, 1.56), pos: [0.0, 2.55, 0.05], tilt: 0.05, delay: 0.86 },
-      { build: () => createLily3D(m.lilyWhite, m.filament, m.antherRust, m.calyx, 1.24), pos: [0.95, 2.65, 0.65], tilt: 0.32, delay: 0.94 },
-      { build: () => createLily3D(m.lilyStargazer, m.filament, m.antherRust, m.calyx, 1.22), pos: [-1.02, 2.58, -0.58], tilt: 0.34, delay: 1.00 },
-      { build: () => createTulip3D(m.tulipYellow, m.calyx, m.goldCenter, 1.46), pos: [-0.82, 2.92, 0.72], tilt: 0.22, delay: 1.06 },
-      { build: () => createTulip3D(m.tulipRose, m.calyx, m.goldCenter, 1.46), pos: [0.68, 2.95, -0.82], tilt: 0.22, delay: 1.12 },
+      { name: "Blush Peony", build: () => createPeony3D(m.peonyBlush, m.calyx, m.goldCenter, 1.56), pos: [0.0, 2.55, 0.05], tilt: 0.05, delay: 0.86 },
+      { name: "White Lily", build: () => createLily3D(m.lilyWhite, m.filament, m.antherRust, m.calyx, 1.24), pos: [0.95, 2.65, 0.65], tilt: 0.32, delay: 0.94 },
+      { name: "Stargazer Lily", build: () => createLily3D(m.lilyStargazer, m.filament, m.antherRust, m.calyx, 1.22), pos: [-1.02, 2.58, -0.58], tilt: 0.34, delay: 1.00 },
+      { name: "Golden Tulip", build: () => createTulip3D(m.tulipYellow, m.calyx, m.goldCenter, 1.46), pos: [-0.82, 2.92, 0.72], tilt: 0.22, delay: 1.06 },
+      { name: "Rose Tulip", build: () => createTulip3D(m.tulipRose, m.calyx, m.goldCenter, 1.46), pos: [0.68, 2.95, -0.82], tilt: 0.22, delay: 1.12 },
 
       // --- Upper-Middle 360° Ring ---
-      { build: () => createRose3D(m.roseCrimson, m.calyx, 1.55), pos: [0.12, 1.86, 1.46], tilt: 0.56, delay: 1.16 },
-      { build: () => createRose3D(m.rosePeach, m.calyx, 1.52), pos: [-1.42, 1.98, 0.88], tilt: 0.52, delay: 1.20 },
-      { build: () => createDahlia3D(m.dahliaBerry, m.calyx, 1.52), pos: [1.46, 1.96, -0.68], tilt: 0.54, delay: 1.24 },
-      { build: () => createDahlia3D(m.dahliaGold, m.calyx, 1.48), pos: [-0.22, 1.92, -1.48], tilt: 0.56, delay: 1.28 },
-      { build: () => createHydrangea3D(m.hydrangeaBlue, m.pearlCenter, 1.48), pos: [1.56, 1.72, 0.74], tilt: 0.58, delay: 1.32 },
-      { build: () => createHydrangea3D(m.hydrangeaLilac, m.pearlCenter, 1.48), pos: [-1.52, 1.76, -0.82], tilt: 0.58, delay: 1.36 },
+      { name: "Crimson Rose", build: () => createRose3D(m.roseCrimson, m.calyx, 1.55), pos: [0.12, 1.86, 1.46], tilt: 0.56, delay: 1.16 },
+      { name: "Peach Rose", build: () => createRose3D(m.rosePeach, m.calyx, 1.52), pos: [-1.42, 1.98, 0.88], tilt: 0.52, delay: 1.20 },
+      { name: "Berry Dahlia", build: () => createDahlia3D(m.dahliaBerry, m.calyx, 1.52), pos: [1.46, 1.96, -0.68], tilt: 0.54, delay: 1.24 },
+      { name: "Golden Dahlia", build: () => createDahlia3D(m.dahliaGold, m.calyx, 1.48), pos: [-0.22, 1.92, -1.48], tilt: 0.56, delay: 1.28 },
+      { name: "Blue Hydrangea", build: () => createHydrangea3D(m.hydrangeaBlue, m.pearlCenter, 1.48), pos: [1.56, 1.72, 0.74], tilt: 0.58, delay: 1.32 },
+      { name: "Lilac Hydrangea", build: () => createHydrangea3D(m.hydrangeaLilac, m.pearlCenter, 1.48), pos: [-1.52, 1.76, -0.82], tilt: 0.58, delay: 1.36 },
 
       // --- Lower-Outer 360° Ring (right above the boutique wrapper!) ---
-      { build: () => createGerbera3D(m.gerberaOrange, m.darkDisc, m.goldCenter, m.calyx, 1.36), pos: [-1.05, 1.22, 1.62], tilt: 0.78, delay: 1.40 },
-      { build: () => createGerbera3D(m.gerberaPink, m.darkDisc, m.goldCenter, m.calyx, 1.36), pos: [1.08, 1.24, -1.58], tilt: 0.78, delay: 1.44 },
-      { build: () => createCarnation3D(m.carnationPink, m.calyx, 1.46), pos: [1.05, 1.14, 1.56], tilt: 0.76, delay: 1.48 },
-      { build: () => createCarnation3D(m.carnationCream, m.calyx, 1.46), pos: [-1.12, 1.18, -1.52], tilt: 0.76, delay: 1.52 },
-      { build: () => createPeony3D(m.peonyCoral, m.calyx, m.goldCenter, 1.46), pos: [1.96, 1.28, -0.05], tilt: 0.72, delay: 1.56 },
-      { build: () => createOrchid3D(m.orchidPetal, m.orchidLip, 1.32), pos: [-1.98, 1.34, 0.14], tilt: 0.74, delay: 1.60 },
-      { build: () => createOrchid3D(m.orchidPetal, m.orchidLip, 1.28), pos: [0.06, 1.02, 1.98], tilt: 0.88, delay: 1.64 },
-      { build: () => createCosmos3D(m.cosmosMagenta, m.goldCenter, m.calyx, 1.28), pos: [1.92, 2.26, 0.18], tilt: 0.46, delay: 1.68 },
-      { build: () => createCosmos3D(m.cosmosWhite, m.goldCenter, m.calyx, 1.28), pos: [-1.90, 2.28, -0.14], tilt: 0.46, delay: 1.72 },
+      { name: "Gerbera Daisy", build: () => createGerbera3D(m.gerberaOrange, m.darkDisc, m.goldCenter, m.calyx, 1.36), pos: [-1.05, 1.22, 1.62], tilt: 0.78, delay: 1.40 },
+      { name: "Pink Gerbera", build: () => createGerbera3D(m.gerberaPink, m.darkDisc, m.goldCenter, m.calyx, 1.36), pos: [1.08, 1.24, -1.58], tilt: 0.78, delay: 1.44 },
+      { name: "Pink Carnation", build: () => createCarnation3D(m.carnationPink, m.calyx, 1.46), pos: [1.05, 1.14, 1.56], tilt: 0.76, delay: 1.48 },
+      { name: "Cream Carnation", build: () => createCarnation3D(m.carnationCream, m.calyx, 1.46), pos: [-1.12, 1.18, -1.52], tilt: 0.76, delay: 1.52 },
+      { name: "Coral Peony", build: () => createPeony3D(m.peonyCoral, m.calyx, m.goldCenter, 1.46), pos: [1.96, 1.28, -0.05], tilt: 0.72, delay: 1.56 },
+      { name: "Moth Orchid", build: () => createOrchid3D(m.orchidPetal, m.orchidLip, 1.32), pos: [-1.98, 1.34, 0.14], tilt: 0.74, delay: 1.60 },
+      { name: "Moth Orchid", build: () => createOrchid3D(m.orchidPetal, m.orchidLip, 1.28), pos: [0.06, 1.02, 1.98], tilt: 0.88, delay: 1.64 },
+      { name: "Magenta Cosmos", build: () => createCosmos3D(m.cosmosMagenta, m.goldCenter, m.calyx, 1.28), pos: [1.92, 2.26, 0.18], tilt: 0.46, delay: 1.68 },
+      { name: "White Cosmos", build: () => createCosmos3D(m.cosmosWhite, m.goldCenter, m.calyx, 1.28), pos: [-1.90, 2.28, -0.14], tilt: 0.46, delay: 1.72 },
     ];
 
     arrangement.forEach((spec, idx) => {
@@ -1417,6 +1417,7 @@ class Bouquet3DScene {
       root.add(flower);
 
       const item = {
+        name: spec.name,
         group: flower,
         baseScale,
         delay: spec.delay,
@@ -1513,11 +1514,10 @@ class Bouquet3DScene {
   _bindEvents() {
     window.addEventListener("resize", () => this._handleResize());
 
-    const dragTarget = document.getElementById("bouquetStage") || this.canvas;
     let activePointerId = null;
 
-    // Prevent browser scroll/pull-to-refresh from stealing touch drags
-    dragTarget.addEventListener(
+    // Prevent mobile browser scroll/pull-to-refresh from stealing touch drags
+    window.addEventListener(
       "touchmove",
       (e) => {
         if (this.hasRevealed) e.preventDefault();
@@ -1542,15 +1542,14 @@ class Bouquet3DScene {
       const dy = clientY - this.prevPointer.y;
       this.prevPointer = { x: clientX, y: clientY };
 
-      if (Math.hypot(clientX - this.dragStart.x, clientY - this.dragStart.y) > 10) {
+      if (Math.hypot(clientX - this.dragStart.x, clientY - this.dragStart.y) > 8) {
         this.pointerMoved = true;
       }
 
-      if (this.pointerMoved) {
-        this.targetRotY += dx * 0.013;
-        this.targetRotX = Math.max(-0.58, Math.min(1.48, this.targetRotX + dy * 0.011));
-        this.spinVelocity = dx * 0.013;
-      }
+      // Immediate 0px response — rotates smoothly from the very first pixel of drag
+      this.targetRotY += dx * 0.013;
+      this.targetRotX = Math.max(-0.58, Math.min(1.48, this.targetRotX + dy * 0.011));
+      this.spinVelocity = dx * 0.013;
     };
 
     const finishDrag = (clientX, clientY, pointerId = null) => {
@@ -1563,8 +1562,11 @@ class Bouquet3DScene {
       }
     };
 
-    dragTarget.addEventListener("pointerdown", (e) => {
-      if (e.target && e.target.closest && e.target.closest("#topControls")) return;
+    window.addEventListener("pointerdown", (e) => {
+      if (!this.hasRevealed) return;
+      if (e.target && e.target.closest && (e.target.closest("#topControls") || e.target.closest("#envelopeOverlay"))) {
+        return;
+      }
       startDrag(e.clientX, e.clientY, e.pointerId);
     });
 
@@ -1587,6 +1589,7 @@ class Bouquet3DScene {
     this.pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
     this.pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
 
+    this.bouquetPivot.updateMatrixWorld(true);
     this.raycaster.setFromCamera(this.pointerNdc, this.camera);
     const hits = this.raycaster.intersectObjects(this.interactiveMeshes, false);
 
@@ -1594,13 +1597,13 @@ class Bouquet3DScene {
       const item = hits[0].object.userData.flowerItem;
       if (item) {
         item.tapTimer = 1.0;
-        if (this.onFlowerTap) this.onFlowerTap(clientX, clientY, true);
+        if (this.onFlowerTap) this.onFlowerTap(clientX, clientY, item.name);
         return;
       }
     }
 
     // Gentle petal sparkle even if tapping the wrapper/background near the bouquet
-    if (this.onFlowerTap) this.onFlowerTap(clientX, clientY, false);
+    if (this.onFlowerTap) this.onFlowerTap(clientX, clientY, null);
   }
 
   _handleResize() {
@@ -1913,8 +1916,22 @@ const replayBtn = document.getElementById("replayBtn");
 
 const petalCanvas = new PetalCanvas(document.getElementById("petalCanvas"));
 const audio = new window.SoftBotanicalAudio();
-const bouquet3D = new Bouquet3DScene(canvas3d, (x, y, hitFlower) => {
-  petalCanvas.burst(x, y, hitFlower ? 24 : 10);
+function showFlowerToast(x, y, label) {
+  const toast = document.createElement("div");
+  toast.className = "flower-toast";
+  toast.textContent = label;
+  toast.style.left = `${x}px`;
+  toast.style.top = `${y}px`;
+  document.body.appendChild(toast);
+  window.setTimeout(() => toast.remove(), 1400);
+}
+
+const bouquet3D = new Bouquet3DScene(canvas3d, (x, y, flowerName) => {
+  petalCanvas.burst(x, y, flowerName ? 28 : 12);
+  if (flowerName) {
+    audio.playChime();
+    showFlowerToast(x, y, flowerName);
+  }
 });
 
 let hasOpened = false;

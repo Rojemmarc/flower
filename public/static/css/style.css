@@ -621,6 +621,46 @@ body.state-opened .bouquet-stage {
   transform: translateY(0);
 }
 
+.flower-toast {
+  position: fixed;
+  z-index: 18;
+  pointer-events: none;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(20, 14, 28, 0.78);
+  border: 1px solid rgba(250, 218, 221, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff2f6;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.08rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transform: translate(-50%, -100%) scale(0.85);
+  opacity: 0;
+  animation: flowerToastFloat 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes flowerToastFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -80%) scale(0.82);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -125%) scale(1);
+  }
+  75% {
+    opacity: 0.95;
+    transform: translate(-50%, -155%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -185%) scale(0.96);
+  }
+}
+
 /* ================================
    Bouquet SVG Choreographed Animations
    ================================ */
