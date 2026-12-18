@@ -1425,8 +1425,18 @@ class Bouquet3DScene {
       };
       this.flowerItems.push(item);
 
+      // Generous invisible hit sphere so tapping any flower always registers reliably
+      const hitMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.95, 8, 8),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      hitMesh.position.y = 0.45;
+      hitMesh.userData.flowerItem = item;
+      flower.add(hitMesh);
+      this.interactiveMeshes.push(hitMesh);
+
       flower.traverse((child) => {
-        if (child.isMesh) {
+        if (child.isMesh && child !== hitMesh) {
           child.userData.flowerItem = item;
           this.interactiveMeshes.push(child);
         }
@@ -1504,43 +1514,50 @@ class Bouquet3DScene {
     window.addEventListener("resize", () => this._handleResize());
 
     const dragTarget = document.getElementById("bouquetStage") || this.canvas;
+    let activePointerId = null;
 
     dragTarget.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("#topControls")) return;
+      if (!this.hasRevealed) return;
+      if (e.target && e.target.closest && e.target.closest("#topControls")) return;
+      activePointerId = e.pointerId;
       this.isDragging = true;
       this.pointerMoved = false;
+      this.spinVelocity = 0;
       this.dragStart = { x: e.clientX, y: e.clientY };
       this.prevPointer = { x: e.clientX, y: e.clientY };
-      dragTarget.setPointerCapture(e.pointerId);
     });
 
-    dragTarget.addEventListener("pointermove", (e) => {
-      if (!this.isDragging) return;
+    window.addEventListener("pointermove", (e) => {
+      if (!this.isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
       const dx = e.clientX - this.prevPointer.x;
       const dy = e.clientY - this.prevPointer.y;
       this.prevPointer = { x: e.clientX, y: e.clientY };
 
-      if (Math.hypot(e.clientX - this.dragStart.x, e.clientY - this.dragStart.y) > 6) {
+      if (Math.hypot(e.clientX - this.dragStart.x, e.clientY - this.dragStart.y) > 12) {
         this.pointerMoved = true;
       }
 
-      this.targetRotY += dx * 0.011;
-      // Full vertical drag up to ~85° so you can inspect the top of the bouquet
-      this.targetRotX = Math.max(-0.58, Math.min(1.48, this.targetRotX + dy * 0.009));
-      this.spinVelocity = dx * 0.011;
+      if (this.pointerMoved) {
+        this.targetRotY += dx * 0.012;
+        // Full vertical drag up to ~85° so you can inspect the top of the bouquet
+        this.targetRotX = Math.max(-0.58, Math.min(1.48, this.targetRotX + dy * 0.01));
+        this.spinVelocity = dx * 0.012;
+      }
     });
 
     const endDrag = (e) => {
-      if (!this.isDragging) return;
+      if (!this.isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
       this.isDragging = false;
+      activePointerId = null;
       if (!this.pointerMoved) {
         this._handleTap(e.clientX, e.clientY);
       }
     };
 
-    dragTarget.addEventListener("pointerup", endDrag);
-    dragTarget.addEventListener("pointercancel", () => {
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", () => {
       this.isDragging = false;
+      activePointerId = null;
     });
   }
 
@@ -1556,9 +1573,13 @@ class Bouquet3DScene {
       const item = hits[0].object.userData.flowerItem;
       if (item) {
         item.tapTimer = 1.0;
-        if (this.onFlowerTap) this.onFlowerTap(clientX, clientY);
+        if (this.onFlowerTap) this.onFlowerTap(clientX, clientY, true);
+        return;
       }
     }
+
+    // Gentle petal sparkle even if tapping the wrapper/background near the bouquet
+    if (this.onFlowerTap) this.onFlowerTap(clientX, clientY, false);
   }
 
   _handleResize() {
@@ -1654,8 +1675,8 @@ class Bouquet3DScene {
       this.spinVelocity *= 0.92;
     }
 
-    this.rotY += (this.targetRotY - this.rotY) * Math.min(1, dt * 8.5);
-    this.rotX += (this.targetRotX - this.rotX) * Math.min(1, dt * 8.5);
+    this.rotY += (this.targetRotY - this.rotY) * Math.min(1, dt * 11.5);
+    this.rotX += (this.targetRotX - this.rotX) * Math.min(1, dt * 11.5);
 
     this.bouquetPivot.rotation.y = this.rotY;
     this.bouquetPivot.rotation.x = this.rotX;
@@ -1666,8 +1687,8 @@ class Bouquet3DScene {
 
     this.flowerItems.forEach((item) => {
       if (item.tapTimer > 0) {
-        item.tapTimer = Math.max(0, item.tapTimer - dt * 2.1);
-        const bounce = 1 + Math.sin(item.tapTimer * Math.PI * 2) * 0.14 * item.tapTimer;
+        item.tapTimer = Math.max(0, item.tapTimer - dt * 1.5);
+        const bounce = 1 + Math.sin(item.tapTimer * Math.PI * 2.5) * 0.28 * item.tapTimer;
         item.group.scale.setScalar(item.baseScale * bounce);
       } else if (this.livingActive) {
         const pulse = 1 + Math.sin(elapsed * 1.7 + item.swayPhase) * 0.014;
@@ -1871,8 +1892,8 @@ const replayBtn = document.getElementById("replayBtn");
 
 const petalCanvas = new PetalCanvas(document.getElementById("petalCanvas"));
 const audio = new window.SoftBotanicalAudio();
-const bouquet3D = new Bouquet3DScene(canvas3d, (x, y) => {
-  petalCanvas.burst(x, y, 14);
+const bouquet3D = new Bouquet3DScene(canvas3d, (x, y, hitFlower) => {
+  petalCanvas.burst(x, y, hitFlower ? 24 : 10);
 });
 
 let hasOpened = false;
