@@ -1974,13 +1974,14 @@ function openBouquet() {
   document.body.classList.remove("state-sealed");
   document.body.classList.add("state-opening");
 
-  schedule(() => {
+  runBloomSequence(380);
+
+  // Use a dedicated timer so runBloomSequence()'s clearTimers() can never cancel it
+  window.setTimeout(() => {
     document.body.classList.remove("state-opening");
     document.body.classList.add("state-opened");
     topControls.setAttribute("aria-hidden", "false");
   }, 950);
-
-  runBloomSequence(380);
 }
 
 openTrigger.addEventListener("click", openBouquet);

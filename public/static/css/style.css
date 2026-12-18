@@ -155,6 +155,10 @@ body.state-opened .veil-right {
   opacity: 0;
 }
 
+body.state-opening .envelope-overlay {
+  pointer-events: none;
+}
+
 body.state-opened .envelope-overlay {
   opacity: 0;
   visibility: hidden;
