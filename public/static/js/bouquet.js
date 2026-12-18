@@ -1516,45 +1516,66 @@ class Bouquet3DScene {
     const dragTarget = document.getElementById("bouquetStage") || this.canvas;
     let activePointerId = null;
 
-    dragTarget.addEventListener("pointerdown", (e) => {
+    // Prevent browser scroll/pull-to-refresh from stealing touch drags
+    dragTarget.addEventListener(
+      "touchmove",
+      (e) => {
+        if (this.hasRevealed) e.preventDefault();
+      },
+      { passive: false }
+    );
+
+    const startDrag = (clientX, clientY, pointerId = null) => {
       if (!this.hasRevealed) return;
-      if (e.target && e.target.closest && e.target.closest("#topControls")) return;
-      activePointerId = e.pointerId;
+      activePointerId = pointerId;
       this.isDragging = true;
       this.pointerMoved = false;
       this.spinVelocity = 0;
-      this.dragStart = { x: e.clientX, y: e.clientY };
-      this.prevPointer = { x: e.clientX, y: e.clientY };
-    });
+      this.dragStart = { x: clientX, y: clientY };
+      this.prevPointer = { x: clientX, y: clientY };
+    };
 
-    window.addEventListener("pointermove", (e) => {
-      if (!this.isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
-      const dx = e.clientX - this.prevPointer.x;
-      const dy = e.clientY - this.prevPointer.y;
-      this.prevPointer = { x: e.clientX, y: e.clientY };
+    const moveDrag = (clientX, clientY, pointerId = null) => {
+      if (!this.isDragging) return;
+      if (activePointerId !== null && pointerId !== null && pointerId !== activePointerId) return;
+      const dx = clientX - this.prevPointer.x;
+      const dy = clientY - this.prevPointer.y;
+      this.prevPointer = { x: clientX, y: clientY };
 
-      if (Math.hypot(e.clientX - this.dragStart.x, e.clientY - this.dragStart.y) > 12) {
+      if (Math.hypot(clientX - this.dragStart.x, clientY - this.dragStart.y) > 10) {
         this.pointerMoved = true;
       }
 
       if (this.pointerMoved) {
-        this.targetRotY += dx * 0.012;
-        // Full vertical drag up to ~85° so you can inspect the top of the bouquet
-        this.targetRotX = Math.max(-0.58, Math.min(1.48, this.targetRotX + dy * 0.01));
-        this.spinVelocity = dx * 0.012;
-      }
-    });
-
-    const endDrag = (e) => {
-      if (!this.isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
-      this.isDragging = false;
-      activePointerId = null;
-      if (!this.pointerMoved) {
-        this._handleTap(e.clientX, e.clientY);
+        this.targetRotY += dx * 0.013;
+        this.targetRotX = Math.max(-0.58, Math.min(1.48, this.targetRotX + dy * 0.011));
+        this.spinVelocity = dx * 0.013;
       }
     };
 
-    window.addEventListener("pointerup", endDrag);
+    const finishDrag = (clientX, clientY, pointerId = null) => {
+      if (!this.isDragging) return;
+      if (activePointerId !== null && pointerId !== null && pointerId !== activePointerId) return;
+      this.isDragging = false;
+      activePointerId = null;
+      if (!this.pointerMoved) {
+        this._handleTap(clientX, clientY);
+      }
+    };
+
+    dragTarget.addEventListener("pointerdown", (e) => {
+      if (e.target && e.target.closest && e.target.closest("#topControls")) return;
+      startDrag(e.clientX, e.clientY, e.pointerId);
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      moveDrag(e.clientX, e.clientY, e.pointerId);
+    });
+
+    window.addEventListener("pointerup", (e) => {
+      finishDrag(e.clientX, e.clientY, e.pointerId);
+    });
+
     window.addEventListener("pointercancel", () => {
       this.isDragging = false;
       activePointerId = null;
