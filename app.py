@@ -1,6 +1,14 @@
+import os
 from flask import Flask, render_template
 
-app = Flask(__name__, static_folder="public/static", static_url_path="/static")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, "templates"),
+    static_folder=os.path.join(BASE_DIR, "public", "static"),
+    static_url_path="/static",
+)
 
 # Easy customization settings
 BOUQUET_CONFIG = {
